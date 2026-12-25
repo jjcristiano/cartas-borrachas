@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="Juego de cartas borrachas para jugar en grupo desde el celular. Tocá el mazo y sacá una carta al azar." />
+  <meta name="theme-color" content="#F17FB2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Cartas Borrachas" />
+
+  <title>Cartas Borrachas — Juego entre amigos</title>
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Decorative subtle hand-drawn doodles echoing the card back -->
+  <div class="bg-doodles" aria-hidden="true">
+    <svg class="doodle doodle--beer" viewBox="0 0 64 78" fill="none">
+      <path d="M12 8 L52 8 L45 70 L19 70 Z" fill="#FFFFFF" stroke="#282121" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M14.5 28 L49.5 28 L44 67 L20 67 Z" fill="#FFD84D"/>
+      <path d="M12 8 L52 8 L45 70 L19 70 Z" stroke="#282121" stroke-width="4" stroke-linejoin="round"/>
+    </svg>
+    <svg class="doodle doodle--star" viewBox="0 0 56 56" fill="none">
+      <path d="M28 5 L34 20 L50 22 L38 33 L41 49 L28 41 L15 49 L18 33 L6 22 L22 20 Z" fill="#FFD84D" stroke="#282121" stroke-width="3.6" stroke-linejoin="round"/>
+    </svg>
+    <svg class="doodle doodle--heart" viewBox="0 0 56 52" fill="none">
+      <path d="M28 46 C28 46 7 33 7 18 C7 10 13 5 20 5 C24 5 27 8 28 11 C29 8 32 5 36 5 C43 5 49 10 49 18 C49 33 28 46 28 46 Z" fill="#E3413C" stroke="#282121" stroke-width="3.6" stroke-linejoin="round"/>
+    </svg>
+    <svg class="doodle doodle--bottle" viewBox="0 0 48 88" fill="none">
+      <path d="M19 6 L29 6 L29 22 L38 35 L38 78 C38 81 35 83 32 83 L16 83 C13 83 10 81 10 78 L10 35 L19 22 Z" fill="#3DA95D" stroke="#282121" stroke-width="3.8" stroke-linejoin="round"/>
+      <rect x="15" y="47" width="18" height="16" rx="2" fill="#FFFFFF" stroke="#282121" stroke-width="3"/>
+    </svg>
+    <svg class="doodle doodle--lips" viewBox="0 0 72 44" fill="none">
+      <path d="M6 22 C16 11 26 9 36 16 C46 9 56 11 66 22 C56 35 44 39 36 39 C28 39 16 35 6 22 Z" fill="#E3413C" stroke="#282121" stroke-width="3.8" stroke-linejoin="round"/>
+      <path d="M10 22 C22 25 50 25 62 22" stroke="#282121" stroke-width="3.4" stroke-linecap="round"/>
+    </svg>
+    <svg class="doodle doodle--squiggle" viewBox="0 0 76 26" fill="none">
+      <path d="M5 15 C14 3 22 23 32 13 C42 3 50 23 60 13 C65 8 69 9 71 12" stroke="#F17FB2" stroke-width="5.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- Confetti / doodle burst canvas -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app">
+    <!-- Minimal Top Bar -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <h1 class="brand-title">Cartas Borrachas</h1>
+        <div class="deck-pill" id="deck-counter" aria-live="polite" title="Cartas restantes en el mazo">
+          <span class="deck-pill__dot" aria-hidden="true"></span>
+          <span id="counter-text">52 / 52</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button
+          type="button"
+          id="btn-rules"
+          class="icon-btn"
+          aria-label="Cómo se juega"
+          title="Cómo se juega"
+        >
+          <span aria-hidden="true">?</span>
+        </button>
+        <button
+          type="button"
+          id="btn-sound"
+          class="icon-btn"
+          aria-label="Activar o silenciar sonido"
+          aria-pressed="true"
+          title="Sonido"
+        >
+          <svg class="icon-svg icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+            <path d="M18.8 5.5a9 9 0 0 1 0 13"/>
+          </svg>
+          <svg class="icon-svg icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/>
+            <line x1="22" y1="9" x2="16" y2="15"/>
+            <line x1="16" y1="9" x2="22" y2="15"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Card Table Stage -->
+    <main class="stage" id="stage">
+      <!-- Subtle Category Pill (appears when a card is revealed) -->
+      <div class="status-ribbon" id="status-ribbon" aria-live="polite">
+        <span class="category-tag" id="category-tag">Tocá el mazo</span>
+      </div>
+
+      <!-- Interactive Card Stack Container -->
+      <div class="deck-area" id="deck-area">
+        <!-- Riffle shuffle fan layer (visible only during shuffle animation) -->
+        <div class="shuffle-fan" id="shuffle-fan" aria-hidden="true">
+          <div class="shuffle-card shuffle-card--1"><img src="assets/cards/back.webp" alt="" /></div>
+          <div class="shuffle-card shuffle-card--2"><img src="assets/cards/back.webp" alt="" /></div>
+          <div class="shuffle-card shuffle-card--3"><img src="assets/cards/back.webp" alt="" /></div>
+          <div class="shuffle-card shuffle-card--4"><img src="assets/cards/back.webp" alt="" /></div>
+          <div class="shuffle-card shuffle-card--5"><img src="assets/cards/back.webp" alt="" /></div>
+        </div>
+
+        <!-- Stacked under-cards showing deck thickness -->
+        <div class="stack-layer stack-layer--3" id="stack-3" aria-hidden="true">
+          <img src="assets/cards/back.webp" alt="" draggable="false" />
+        </div>
+        <div class="stack-layer stack-layer--2" id="stack-2" aria-hidden="true">
+          <img src="assets/cards/back.webp" alt="" draggable="false" />
+        </div>
+        <div class="stack-layer stack-layer--1" id="stack-1" aria-hidden="true">
+          <img src="assets/cards/back.webp" alt="" draggable="false" />
+        </div>
+
+        <!-- Flying discard slot (populated dynamically on card change) -->
+        <div class="discard-slot" id="discard-slot" aria-hidden="true"></div>
+
+        <!-- Active Interactive 3D Card -->
+        <div
+          class="card-wrapper is-idle"
+          id="active-card-wrapper"
+          role="button"
+          tabindex="0"
+          aria-label="Sacar una carta al azar"
+        >
+          <div class="card-3d" id="active-card">
+            <div class="card-face card-face--back">
+              <img src="assets/cards/back.webp" alt="Dorso del mazo de cartas" draggable="false" />
+              <div class="card-sheen" aria-hidden="true"></div>
+            </div>
+            <div class="card-face card-face--front">
+              <img id="card-front-img" src="assets/cards/back.webp" alt="Carta revelada" draggable="false" />
+              <div class="card-sheen" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- End of Deck Card -->
+        <div class="empty-deck-card" id="empty-deck-card" hidden>
+          <div class="empty-deck-card__inner">
+            <div class="empty-deck-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 80 86" fill="none">
+                <g transform="rotate(-10 40 43)">
+                  <path d="M18 14 L62 14 L55 76 L25 76 Z" fill="#FFFFFF" stroke="#282121" stroke-width="4.5" stroke-linejoin="round"/>
+                  <path d="M21 34 L59 34 L54 73 L26 73 Z" fill="#FFD84D"/>
+                  <path d="M18 14 L62 14 L55 76 L25 76 Z" stroke="#282121" stroke-width="4.5" stroke-linejoin="round"/>
+                </g>
+                <path d="M64 12 L67 19 L74 20 L68 25 L70 32 L64 28 L58 32 L60 25 L54 20 L61 19 Z" fill="#F17FB2" stroke="#282121" stroke-width="2.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h2 class="empty-deck-card__title">¡Se terminó el mazo!</h2>
+            <p class="empty-deck-card__text">Ya salieron las 52 cartas. ¿Mezclamos para otra ronda?</p>
+            <button type="button" id="btn-restart" class="primary-btn primary-btn--yellow">
+              Mezclar de nuevo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle tap / swipe micro-hint -->
+      <p class="tap-hint" id="tap-hint">Tocá la carta o deslizá para sacar otra</p>
+    </main>
+
+    <!-- Minimal Thumb-Friendly Bottom Controls -->
+    <footer class="controls">
+      <button
+        type="button"
+        id="btn-prev"
+        class="side-btn"
+        aria-label="Ver carta anterior"
+        title="Carta anterior"
+        disabled
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </button>
+
+      <button type="button" id="btn-draw" class="primary-btn">
+        <span id="btn-draw-label">Sacar carta</span>
+      </button>
+
+      <button
+        type="button"
+        id="btn-shuffle"
+        class="side-btn"
+        aria-label="Mezclar todo el mazo"
+        title="Mezclar mazo"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="16 3 21 3 21 8"/>
+          <line x1="4" y1="20" x2="21" y2="3"/>
+          <polyline points="21 16 21 21 16 21"/>
+          <line x1="15" y1="15" x2="21" y2="21"/>
+          <line x1="4" y1="4" x2="9" y2="9"/>
+        </svg>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Toast feedback pill -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Rules Modal showing the authentic Nº 01 card -->
+  <div class="modal-backdrop" id="rules-modal" hidden role="dialog" aria-modal="true" aria-label="Cómo se juega">
+    <div class="modal-sheet">
+      <button type="button" id="btn-close-rules" class="modal-close" aria-label="Cerrar reglas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"/>
+          <line x1="18" y1="6" x2="6" y2="18"/>
+        </svg>
+      </button>
+      <div class="rules-card-frame">
+        <img src="assets/cards/card-01.webp" alt="Carta Nº 01: Cómo se juega" />
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

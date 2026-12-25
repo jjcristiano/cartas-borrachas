@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="28" fill="#F17FB2"/>
+  <rect x="6" y="6" width="116" height="116" rx="23" fill="none" stroke="#282121" stroke-width="5"/>
+  <!-- Hand-drawn beer/shot glass inspired by the card back -->
+  <g transform="translate(64 66) rotate(-8)">
+    <path d="M-24 -34 L24 -34 L18 34 L-18 34 Z" fill="#FFFFFF" stroke="#282121" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M-21 -12 L21 -12 L17 31 L-17 31 Z" fill="#FFD84D"/>
+    <path d="M-24 -34 L24 -34 L18 34 L-18 34 Z" fill="none" stroke="#282121" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+  <!-- Mini star -->
+  <path d="M98 28 L101 35 L109 36 L103 41 L105 49 L98 45 L91 49 L93 41 L87 36 L95 35 Z" fill="#FFD84D" stroke="#282121" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Mini red heart -->
+  <path d="M29 95 C23 89 16 93 18 100 C20 106 29 111 29 111 C29 111 38 106 40 100 C42 93 35 89 29 95 Z" fill="#E3413C" stroke="#282121" stroke-width="3" stroke-linejoin="round"/>
+</svg>
